@@ -1448,9 +1448,7 @@ const DATA = {
                        e.g. "https://api.your-site.com/api/contact"      */
   /* Served by /server: same origin when opened via the server link,
      absolute fallback if index.html is double-clicked (file://). */
-  formEndpoint: location.protocol === 'file:'
-                  ? 'http://localhost:8080/api/contact'
-                  : '/api/contact',
+  formEndpoint: "https://formsubmit.co/ajax/sriramanrangarajan10@gmail.com",
   formKey:      "",
   formPitch:    "Tell me about the rollout — scope, locations and timeline — and I'll get back to you within a day.",
 
@@ -1986,7 +1984,7 @@ $('pitchNote').textContent    = DATA.formPitch;
       try {
         const payload = {
           name: f.name, email: f.email, phone: f.phone, message: f.message,
-          subject: `Portfolio enquiry from ${f.name}`
+          _subject: `Portfolio enquiry from ${f.name}`, _template: 'table', _captcha: 'false'
         };
         if (DATA.formKey) payload.access_key = DATA.formKey;   // Web3Forms
         const res = await fetch(DATA.formEndpoint, {
